@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>6laba</title>
+    <meta charset="utf-8">
+    <style type="text/css">
+        button{
+            width: 160px;
+            height: 80px;
+            background: radial-gradient(#20B2AA 10%, white 99%);
+            font-family: cursive;
+            font-weight: bold;
+        }
+        button:hover{
+            color: white;
+        }
+        h1{
+            font-size: 30px;
+            font-weight: bold;
+            animation-name: header;
+            animation-iteration-count: infinite;
+            animation-duration: 3s;
+            animation-direction: alternate;
+
+        }
+        @keyframes header{
+            to{
+                color:  #6A5ACD;
+            }
+        }
+        table{
+            border-collapse: collapse;
+            width: 500px;
+        }
+        td{
+            border: 3px dashed black;
+            padding: 20px;
+        }
+        tr:first-child{
+            font-weight: bold;
+            font-family: cursive;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>1 задание</h1>
+	<button onclick="WINopen()">Виндов открывайся</button>
+	<button onclick="WINclose()">Виндов закрывайся</button>
+    <h1>2 задание</h1>
+    <div id="table"></div>
+    <script>
+    	let okno1;
+    	function WINopen(){
+            okno1 =  window.open("file:///D:/%D0%BB%D0%B0%D0%B1%D1%8B%D0%96%D0%B8%D0%BB%D1%8F%D0%BA/4/3square.html","_blank", "width = 600, height = 400");
+        }
+        function WINclose(){
+            if(okno1){
+               okno1.close();
+            }
+        }
+        //table
+        let parent = document.getElementById("table")
+        let table = document.createElement("table");
+        for(let i=0; i<=12; i++){
+            let tr = document.createElement("tr");
+            for(let j = 0; j<2; j++){
+                let td = document.createElement("td");
+                if(i==0){
+                      if(j==0){
+                        td.innerText= "Свойство ";
+                      }
+                      if(j==1){
+                        td.innerText= "Значение ";
+                      }
+                    tr.appendChild(td);
+                }
+
+                if(i==1){
+                      if(j==0){
+                        td.innerText= "navigator.userAgent ";
+                      }
+                      if(j==1){
+                        td.innerText= navigator.userAgent;
+                      }
+                    tr.appendChild(td);
+                }
+                if(i==2){
+                      if(j==0){
+                        td.innerText= "navigator.appVersion ";
+                      }
+                      if(j==1){
+                        td.innerText= navigator.appVersion;
+                      }
+                    tr.appendChild(td);
+                }
+                if(i==3){
+                      if(j==0){
+                        td.innerText= "navigator.appName ";
+                      }
+                      if(j==1){
+                        td.innerText= navigator.appName;
+                      }
+                    tr.appendChild(td);
+                }
+                if(i==4){
+                      if(j==0){
+                        td.innerText= "navigator.appCodeName ";
+                      }
+                      if(j==1){
+                        td.innerText= navigator.appCodeName;
+                      }
+                    tr.appendChild(td);
+                }
+                if(i==5){
+                      if(j==0){
+                        td.innerText= "navigator.platform ";
+                      }
+                      if(j==1){
+                        td.innerText= navigator.platform;
+                      }
+                    tr.appendChild(td);
+                }
+                if(i==6){
+                      if(j==0){
+                        td.innerText= "navigator.javaEnabled() ";
+                      }
+                      if(j==1){
+                        td.innerText= navigator.javaEnabled();
+                      }
+                    tr.appendChild(td);
+                }
+                if(i==7){
+                      if(j==0){
+                        td.innerText= "screen.width + screen.height";
+                      }
+                      if(j==1){
+                        td.innerText= screen.width + "×" + screen.height;
+                      }
+                    tr.appendChild(td);
+                }
+                if(i==8){
+                      if(j==0){
+                        td.innerText= "screen.colorDepth";
+                      }
+                      if(j==1){
+                        td.innerText= screen.colorDepth;
+                      }
+                    tr.appendChild(td);
+                }
+                if(i==9){
+                      if(j==0){
+                        td.innerText= "history";
+                      }
+                      if(j==1){
+                        td.innerText= history;
+                      }
+                    tr.appendChild(td);
+                }
+                if(i==10){
+                      if(j==0){
+                        td.innerText= "location.href";
+                      }
+                      if(j==1){
+                        td.innerText= location.href;
+                      }
+                    tr.appendChild(td);
+                }
+                if(i==11){
+                      if(j==0){
+                        td.innerText= "location.pathname";
+                      }
+                      if(j==1){
+                        td.innerText= location.pathname;
+                      }
+                    tr.appendChild(td);
+                }
+                if(i==12){
+                      if(j==0){
+                        td.innerText= "location.host";
+                      }
+                      if(j==1){
+                        td.innerText= location.host;
+                      }
+                    tr.appendChild(td);
+                }
+            }
+            table.appendChild(tr);
+        }
+        parent.appendChild(table);
+    </script>
+</body>
+</html>

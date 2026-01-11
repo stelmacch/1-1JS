@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>2laba</title>
+	<style type="text/css">
+		table td{
+			background-color: lightpink;
+			border: 3px solid brown;
+			padding: 2px 2px;
+			text-align: center;
+		}
+		table th{
+            column-span:2; 
+		}
+	</style>
+</head>
+<body>
+	<script src="ad.js"></script>
+     <input type="button" value="Старт" onclick="myname()"><br>
+     <input type="button" value="Ваше желание" onclick="design()"><br>
+     <input type="button" value="Работа операторов" onclick="oper()"><br>
+     <input type="button" value="Арифметические операции" onclick="count()"><br>
+     <input type="button" value="Проверка числа" onclick="num()"><br>
+     <input type="button" value="День недели расскажу" onclick="day()"><br>
+     <button onclick="createTable()">Таблица умножения</button><br>
+     <button onclick="round()">Площадь круга посчитать</button><br>
+     <button onclick="count2()">Методы и числа</button>
+     <div id="elem"></div>
+     <div id="round"></div>
+     <script>	
+     	function createTable()
+     	{
+     		let a = parseInt(prompt('Введите первое число'));
+     		let b = parseInt(prompt('Второе'));
+     		let ptr = document.getElementById('elem');
+     		let table = document.createElement('table');
+     		for(let i =1; i<=a; i++){
+     			let tr =  document.createElement('tr');
+     			for(let j =1; j<=b;j++){
+     				let td =  document.createElement('td');
+                    tr.appendChild(td);
+                    td.innerText = `${i * j}`
+     			}
+     			table.appendChild(tr);
+     		}
+     	    ptr.appendChild(table);
+     	}
+     	function round(){
+              let a = parseFloat(prompt("Задайте радиус"));
+              let b = parseFloat(prompt("Определите максимум радиуса:"));
+              let prnt=document.getElementById('elem');
+              let round = document.createElement('table');
+              let tr =  document.createElement('tr');
+              let th1 =  document.createElement('th');
+              th1.innerText="Радиус";
+              tr.appendChild(th1);
+              let th2 =  document.createElement('th');
+              th2.innerText="Площадь";
+              tr.appendChild(th2);
+              let th3 =  document.createElement('th');
+              th3.innerText="Длина окружности";
+              tr.appendChild(th3);
+              round.appendChild(tr);
+
+              do{
+              	let tr =  document.createElement('tr');
+              	let td=document.createElement('td');
+              	td.innerText=a.toFixed(1);
+              	tr.appendChild(td);
+                let td1=document.createElement('td');
+                td1.innerText=(2*Math.PI*a).toFixed(1);
+                tr.appendChild(td1);
+                let td2=document.createElement('td');
+                td2.innerText=(a*Math.PI*a).toFixed(1);
+                tr.appendChild(td2);
+              	round.appendChild(tr);
+                a+=0.3;
+     	      }
+     	      while(a<=b);
+     	      prnt.appendChild(round);}
+     	function count2(){
+     		let a = parseInt(prompt("Введите первое число:"));
+     		let b = parseFloat(prompt("И дробное к нему в пару:"));
+     		let parent = document.getElementById('elem');
+     		let table =  document.createElement('table');
+     		let tr = document.createElement('tr');
+     		let th= document.createElement('th');
+     		th.innerText="Число";
+     		tr.appendChild(th);
+     		let th1= document.createElement('th');
+     		th1.innerText="Второе число";
+     		tr.appendChild(th1);
+     		let th2= document.createElement('th');
+     		th2.innerText="Метод";
+     		tr.appendChild(th2);
+     		let th3= document.createElement('th');
+     		th3.innerText="Результат";
+     		tr.appendChild(th3);
+     		let th5= document.createElement('th');
+     		th5.innerText=" ";
+     		tr.appendChild(th5);
+     		let th4= document.createElement('th');
+     		th4.innerText="Итог";
+     		tr.appendChild(th4);
+     		table.appendChild(tr);
+     		for(let i = 1; i<=4; i++){
+            
+            let tr1=document.createElement('tr');
+
+            let td=document.createElement('td');
+            td.innerText=a;
+            tr1.appendChild(td);
+
+            let td1=document.createElement('td');
+            td1.innerText=b;
+            tr1.appendChild(td1);
+
+            switch(i){
+            case 1: {
+                    let td2=document.createElement('td');
+            	    td2.innerText="toExponential(2)";
+                    tr1.appendChild(td2);
+
+            let td3=document.createElement('td');
+            td3.innerText=a.toExponential(2);
+            tr1.appendChild(td3);
+
+            let td5=document.createElement('td');
+            td5.innerText=b.toExponential(2);
+            tr1.appendChild(td5);
+            
+            let td4=document.createElement('td');
+            td4.innerText="Число в экспоненциальной форме(2 цифры после запятой)";
+            tr1.appendChild(td4);
+
+            table.appendChild(tr1);
+
+
+                    break;}
+            case 3: {let td2=document.createElement('td');
+            	    td2.innerText="toPrecision(2)";
+                    tr1.appendChild(td2);
+
+            let td3=document.createElement('td');
+            td3.innerText=a.toPrecision(2);
+            tr1.appendChild(td3);
+
+            let td5=document.createElement('td');
+            td5.innerText=b.toPrecision(2);
+            tr1.appendChild(td5);
+            
+            let td4=document.createElement('td');
+            td4.innerText="Оставилляет выбранное количество значащих цифр (2)";
+            tr1.appendChild(td4);
+
+            table.appendChild(tr1);
+
+                    break;}
+            case 2: {let td2=document.createElement('td');
+            	    td2.innerText="toFixed(3)";
+                    tr1.appendChild(td2);
+
+            let td3=document.createElement('td');
+            td3.innerText=a.toFixed(3);
+            tr1.appendChild(td3);
+
+            let td5=document.createElement('td');
+            td5.innerText=b.toFixed(3);
+
+            tr1.appendChild(td5);
+            
+            let td4=document.createElement('td');
+            td4.innerText="Фиксирует количество цифр после запятой и округляет(3)";
+            tr1.appendChild(td4);
+
+            table.appendChild(tr1);
+
+                    break;}
+            case 4: {let td2=document.createElement('td');
+            	    td2.innerText="toString";
+                    tr1.appendChild(td2);
+
+            let td3=document.createElement('td');
+            td3.innerText=a.toString(16);
+            tr1.appendChild(td3);
+
+            let td5=document.createElement('td');
+            td5.innerText=b.toString(16);
+            tr1.appendChild(td5);
+            
+            let td4=document.createElement('td');
+            td4.innerText="Переводит число в строк(+ в шестнадцатиричную систему)";
+            tr1.appendChild(td4);
+
+            table.appendChild(tr1);
+
+                    break;}
+        }
+        
+            }
+
+
+            
+            parent.appendChild(table);
+
+     	}
+     	
+     </script>
+     
+</body>
+</html>

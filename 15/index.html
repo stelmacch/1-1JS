@@ -1,0 +1,103 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+     <meta charset="utf-8"> 
+     <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.5/jquery.min.js"></script> 
+
+     <title>1-6</title> 
+</head> 
+<body> 
+    <h3>1задaние!!</h3>  
+    <div id="isIn"></div> 
+
+<h3>2задaние!!</h3>  
+<div id="originalText"> 
+    [u] Это текст, который нужно подчеркнуть. [/u] 
+</div> 
+
+<div id="resultText"></div> 
+
+<h3>3задaние!!</h3>  
+<div id="origHref"> 
+    <a>Это текст-ссылка.</a> 
+</div> 
+
+<div id="resHref"></div> 
+
+<h3>4задaние!!</h3>  
+<div id="origInfo"> 
+    <p>my firstName don't equale my lastName </p>
+</div> 
+
+<div id="resInfo"></div> 
+
+<h3>5задaние!!</h3>  
+<div id="aboutME"> </div> 
+<h3>Удалили рестом свойство</h3>
+<div id="modifiedByRest"></div> 
+
+<h3>6задaние!!</h3>  
+<div id="startInfo"> </div> 
+<div id="rest"> </div> 
+<div id="madeBySpred"></div> 
+
+<script> 
+    //1 
+    const regex = /./s;
+    const testString = "Hello\nWorld"; 
+    $('#isIn').append(`${regex.test(testString)}`);
+    
+    //2
+    let myText = $('#originalText').html();  
+    myText = myText.replace(/\[u\](.*?)\/[/\u]/, '<u>$1</u>');
+    $('#resultText').append(myText);
+
+    //3
+    let myHref = $('#origHref').html();  
+    myHref = myHref.replace(/<a>(.*?)<\/a>/, '[a]$1[/a]');
+    $('#resHref').append(myHref);
+
+    //4
+    myInfo = $('#origInfo').html();  
+    myInfo = myInfo.replace(/firstName/, 'TEMP_NAME'); 
+    myInfo = myInfo.replace(/lastName/, 'firstName'); 
+    myInfo = myInfo.replace(/TEMP_NAME/, 'lastName');
+    $('#resInfo').append(myInfo);
+
+    //5
+    const me = {
+        age: '17',
+        name: 'karina',
+        secondName: 'stelmach',
+        profession: 'student of BSTU',
+    }
+    
+    $('#aboutME').append(Object.keys(me).map(key => `${key}: ${me[key]}`).join('<br>'));
+
+    const{name, ... props} = me;
+    $('#modifiedByRest').append(Object.keys(props).map(key=>`${key} : ${props[key]}`).join('<br>'));
+    
+    //6
+    const woman = {
+        skills: 'умею джава скрипт писать',
+        character: 'добрый',
+        favoriteNum: '7'
+    }
+
+    $('#startInfo').append(Object.keys(woman).map(key => `${key}: ${woman[key]}`).join('<br>'));
+
+    const {character, favoriteNum, ...skills} = woman;
+    $('#rest').append(`<h3>Удалены рестом 2 свойства : </h3>`);
+    $('#rest').append(Object.keys(skills).map(key => `${key}: ${skills[key]}`).join('<br>'));
+
+    const byName = {
+        name :'карина', 
+        secondName:'стельмах'
+    }
+
+    const person = {...byName, ...woman};
+    $('#madeBySpred').append(`<h3>Спредом добавили имя и фамилию : </h3>`);
+    $('#madeBySpred').append(Object.keys(person).map(key => `${key}: ${person[key]}`).join('<br>'));
+</script> 
+</body> 
+</html>

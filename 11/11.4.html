@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <style>
+        canvas {
+            border: 10px dotted white;
+            background:radial-gradient(white 20%,#98FB98 100%);
+        }
+    </style>
+</head>
+<body>
+    <h1>Выбирайте график, нарисую</h1>
+
+    <input type="radio" name="function" value="x2" > y = x²<br>
+    <input type="radio" name="function" value="x3"> y = x³<br>
+    <input type="radio" name="function" value="sin"> y = sin(x)<br>
+    <input type="radio" name="function" value="cos"> y = cos(x)<br><br>
+
+    <h3>Выбери цвет графика : </h3>
+    <input type="radio" name="color" value="forestgreen">зеленка<br>
+    <input type="radio" name="color" value="hotpink">розовый<br>
+    <input type="radio" name="color" value="mediumpurple">фиолетовый<br>
+
+    <button onclick="drawGraph()">Нарисовать</button>
+
+    <canvas id="myGraph" width="600" height="600"></canvas>
+
+    <script>
+         function drawGraph() {
+            let canvas = document.getElementById("myGraph");
+            let gr = canvas.getContext('2d');
+            gr.clearRect(0, 0, canvas.width, canvas.height);
+            const scale = 80;
+
+            let selectedFunc = $('input[name="function"]:checked').val();
+
+            gr.beginPath();
+            gr.moveTo(0, canvas.height / 2);
+            gr.lineTo(canvas.width, canvas.height / 2);
+            gr.moveTo(canvas.width / 2, 0);
+            gr.lineTo(canvas.width / 2, canvas.height);
+            gr.strokeStyle = 'purple';
+            gr.stroke();
+
+            gr.beginPath();
+
+            for (let x = -canvas.width / 2; x < canvas.width / 2; x++) {
+                let y;
+                switch (selectedFunc) {
+                    case 'x2':
+                        y = (x * x) / scale;
+                        break;
+                    case 'x3':
+                        y = (x * x * x) / scale;
+                        break;
+                    case 'cos':
+                        y = (Math.cos(x / scale)) * scale;
+                        break;
+                    case 'sin':
+                        y = (Math.sin(x / scale)) * scale;
+                        break;
+                }
+                gr.lineTo(canvas.width / 2 + x, canvas.height / 2 - y);
+            }
+
+            let grColor = $('input[name="color"]:checked').val();
+            gr.strokeStyle = grColor;
+            gr.stroke();
+        }
+    </script>
+</body>
+</html>

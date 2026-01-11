@@ -1,0 +1,49 @@
+function tableFor(){
+    let parent = document.getElementById("table");
+    let table = document.createElement("table");
+
+    $(".forTable").css("position", "relative");
+    $(".forTable").text("ADDITIONAL INFO");
+    
+    for(i = 0; i<4; i++){
+       let tr = document.createElement("tr");
+       for(j = 0; j<2; j++){
+           let td = document.createElement("td");
+           if(i==0){
+               if(j==0){
+                   td.innerText = "DIAMETR";
+               }
+               else{
+                   td.innerText = "50724 kilometers";
+               }
+           }
+           if(i==1){
+               if(j==0){
+                   td.innerText = "SUPPORT LIFE";
+               }
+               else{
+                   td.innerText = "false";
+               }
+           }
+           if(i==2){
+               if(j==0){
+                   td.innerText = "SETELLITES";
+               }
+               else{
+                   td.innerText = "27";
+               }
+           }
+           if(i==3){
+               if(j==0){
+                   td.innerText = "TYPE";
+               }
+               else{
+                   td.innerText = "ice giant";
+               }
+           }
+           tr.appendChild(td);
+        }
+        table.appendChild(tr);
+    }
+    parent.appendChild(table);
+}

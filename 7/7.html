@@ -1,0 +1,53 @@
+ <!DOCTYPE html>
+<html>
+<head>
+	<title>7laba</title>
+	<style type="text/css">
+		form{
+			font-size: 17px;
+			font-weight: bold;
+			font-family: cursive;
+			text-align: center;
+			background: radial-gradient(white 10%, #DB7093 99%);
+			border: 2px solid #DB7093;
+			margin: 200px;
+		}
+	</style>
+</head>
+<body>
+      <form name="info">
+      	<legend>2 задание</legend><br>
+      	<input type="text" name="textarea" placeholder="Введите факультет"><br><br>
+      	<input type="text" name="StudName" placeholder="Имя"><br>
+      	<input type="text" name="StudName2"placeholder="Фамилия"><br>
+      	Специальность: <select name="spe">
+      		<option>ИСиТ</option>
+      		<option>ПОИТ</option>
+      		<option>ПОИБМС</option>
+      		<option>ДЭВИ</option>
+      	</select><br>
+      	Курс:<br>
+      	<input type="radio" name="1" value="1">1<input type="radio" name="2"value="2">2<input type="radio" name="3"value="3">3<input type="radio" name="4"value="4">4<br>
+      	Предметы:<br>
+      	<input type="checkbox" name="sub" value="ОИТ">ОИТ<input type="checkbox" name="sub"value="ОАП">ОАП<input type="checkbox" name="sub"value="История">История
+      	<input type="checkbox" name="sub"value="Физика">Физика<input type="checkbox" name="sub"value="Матеша">Матеша<br><br>
+        <input type="submit" name="submit">
+        <input type="reset" name="reset"><br><br>
+      	<button onclick="printInfo()">Напечатать</button>
+      </form>
+
+      <script>
+      	//3задание
+      	function printInfo(){
+      		let myform = document.forms.info;
+            document.write(`${myform.textarea.value}<br>`);
+            
+            document.write(`Студент ${myform.StudName2.value}, специальность - ${myform.spe.value}, курс - ${myform.querySelector('input[type="radio"]:checked').value}, должен сдавать следующие предметы:`);
+
+            let subjects = myform.querySelectorAll('input[type="checkbox"]:checked');
+                for(let i = 0; i<subjects.length; i++){
+                	document.write(`<br>• ${subjects[i].value}`);
+                }}
+      </script>
+</body>
+</html>

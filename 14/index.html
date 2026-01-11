@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+     <meta charset="utf-8">
+     <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.5/jquery.min.js">
+        </script>
+     <title>1-6</title>
+</head>
+<body>
+    <h3>1 задание!! </h3>
+    <div id="objectVal"></div>
+
+    <h3>2 задание!! </h3>
+    <div id="nums"></div>
+
+    <h3>3 задание!! </h3>
+    <div id="me"></div>
+
+    <h3>4 задание!! </h3>
+    <div id="arr"></div>
+
+    <h3>5 задание!! </h3>
+    <div id="set"></div>
+
+    <h3>6 задание!! </h3>
+    <div id="newObj"></div>
+    <script>
+        //1
+
+        const students = {clever:true, active:true, size:180};
+
+        $('#objectVal').append(`Первый способ () - ${Object.keys(students).map(key => students[key])}<br>
+        Второй способ () - ${Object.values(students)}`);
+        
+
+        //2
+
+        const nums = [1, 12, 123, 1234, 1241243];
+        $('#nums').append(nums.join('<br>'));
+        $('#nums').append(`<br><br>`);
+
+        const modified = nums.map(num => num.toString().padStart(10, '0')); 
+        $('#nums').append(modified.join('<br>'));
+        $('#nums').append(`<br><br>`);
+        
+        const modified2 = nums.map(num => num.toString().padEnd(10, '-')); 
+        $('#nums').append(modified2.join('<br>'));
+        $('#nums').append(`<br><br>`);
+
+        //3
+        const me = {name: 'Karina', secondName: 'Stelmach'};
+        $('#me').append(`${me.name.padStart(10, 'a')} ${me.secondName.padEnd(10,'17')}`);
+
+        //4
+        
+        const arr = {'1' : '1', '2' : '3', '3' : '43', '4' : '467', '5' : '23'};
+        
+        Object.entries(arr).map(([num, val])=>
+        $('#arr').append(`${num.padStart(10, '1')}${val.padEnd(10, '    0')}<br>`)
+    )
+
+       //5
+
+       let Computer = {
+        name: 'acer',
+        owner: 'me',
+        size: 'normic',
+        pr : 0,
+
+        get price() { 
+        return this.pr; 
+    }, 
+        set price(x){
+            this.pr = x;
+        }
+};
+        Computer.price = 10;
+        let setter = Object.getOwnPropertyDescriptors(Computer,'price');
+        $('#set').append(JSON.stringify(setter, null, 2));
+    
+        //6
+      
+        let NoteBook = Object.defineProperties(Computer, {
+    price: {}});
+       let setter2 = Object.getOwnPropertyDescriptors(NoteBook,'price');
+       $('#newObj').append(JSON.stringify(setter2, null, 2));
+    </script>
+</body>
+</html>

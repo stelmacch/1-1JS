@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>5LABA</title>
+</head>
+<body>
+     <script type="text/javascript">
+     	alert("Привет, вас приветствует учебный центр!");
+     	k=prompt("Введите имя:");
+     	alert("Добро пожаловать, "+k);
+     	confirm("Хотите стать веб-дизайнером? ");
+     	if(true)
+     	{
+     		alert("Учите Джава Скрипт и табличные стили)))")
+     	}
+     	else{
+     		alert("Ну и лежи на своем диване.")
+     	}
+
+     	a=prompt("Введите число для рассмотрения работы операторов");
+     	b=prompt("И еще одно:)");
+     	console.log("Сумма двух чисел: "+a+"+"+b+"="+(parseFloat(a)+parseFloat(b)));
+     	console.log("Сумма двух строк: "+a+"+"+b+"="+(a+b));
+     	document.write("Сумма строки и числа: "+a+"+"+b+"="+(a+parseFloat(b))+"<br>");
+     	document.write("Сумма строки и числа: "+a+"+"+b+"="+(parseFloat(a)+b)+"<br>");
+     	document.write("Результатом сложения строк и числе всегда будет сложение строк;)"+"<br>");
+
+     	y=prompt("Введиет число для выполнения арифметичкой операции: ");
+     	x=prompt("И еще одно: ");
+     	let one =(35*y-25*x)/5+232;
+     	let two = (8*y/x+5*x/y - 43)*6;
+     	document.write("Результат: "+(one%two)+"<br>");
+     	alert("Да-да: "+(one%two));
+     	d=prompt("Введите число для проверки: ");
+     	if((d<20||d>40)&&(d!=15)&&(d%5==0)){
+     		document.write(d+" - правильное число!!!"+"<br>");
+     	}
+     	else{
+     		document.write(d+" - неправильное число!!!"+"<br>");
+     	}
+     	if(x>y){
+              document.write("X больше y"+"("+x+"and"+y+")"+"<br>");
+     	}
+     	else{
+     		if(x==y){document.write("А числа то равны..."+"("+x+"and"+y+")"+"<br>");}
+     		else{document.write("Y больше x"+"("+x+"and"+y+")"+"<br>");}
+     	}
+     	(a>b)?document.write("Первая ступень тернарного оператора"):document.write("Вторая ступень, значит а меньше b"+"<br>");
+
+     	let day= new Date();
+     	let ofweek=day.getDay();
+     	switch(ofweek){
+     		case 0:{document.write("Сегодня воскресенье");break;}
+     		case 2:{document.write("Сегодня вторник");break;}
+     		case 3:{document.write("Сегодня среда");break;}
+     		case 4:{document.write("Сегодня четверг");break;}
+     		case 5:{document.write("Сегодня пятница");break;}
+     		case 6:{document.write("Сегодня суббота");break;}
+     		case 1:{document.write("Сегодня понедельник");break;}
+     	}
+
+     	let tw = 0b0111;
+     	let sx= 0x11F;
+     	let eg=0o255;
+
+     	try{
+     		llalal;
+     	}
+     	catch(e){
+     		document.write("<br>"+"Нет синтаксиса, как в блоке try. Комп не обработал, пошел сразу в catch.")
+     	}
+        
+
+     	//5laba
+     	console.log('5 лаба');
+     	const allTags = document.all;
+     	for (let i = 0; i < allTags.length; i++) {
+             console.log(`Номер: ${i}, Тэг: ${allTags[i].tagName}`);
+             }
+
+        //2задание
+        for (let i = 0; i<document.body.childNodes.length; i++) {
+        let child= document.body.childNodes[i];
+        console.log(`Дочерный элемент номер: ${i} - ${child.tagName}`);}
+     </script>
+
+</body>
+</html>

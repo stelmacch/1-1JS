@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>3laba</title>
+	<style type="text/css">
+		h2{
+			font-style:italic;
+		}
+		table td{
+			
+			padding: 3px 3px;
+			border: 2px white;
+			 background: radial-gradient(lightpink, white);
+			 font-family: cursive;
+
+		}
+		table th{
+			 font-family:fantasy;
+             font-size:25px;
+             text-align: center;
+		}
+		table{
+			margin:20px;
+		}
+
+	</style>
+
+</head>
+<body>
+	<div id="header"></div>
+	<div id="table"></div>
+	<script>
+		let first = 6-Math.pow(Math.PI, 2)+3*Math.exp(8);
+		let second = 2*Math.cos(4)+Math.cos(12)+Math.exp(3);
+		let third=3*Math.sin(9)+Math.log10(5)+Math.sqrt(2);
+		let fourt=2*Math.tan(5)*6-Math.PI+Math.sqrt(12);
+
+		let arr1=[first, second, third, fourt];
+		arr1.sort((a, b)=>a-b);
+
+		document.write(`Минимальное: ${arr1[0]}<br>`);
+		document.write(`Максимальное: ${arr1[3]}<br><br><br>`);
+		// 2задание
+
+		let a= "My name is Antone";
+		let arr2 = Array.from(a);
+		document.write(`${arr2}<br>`);
+
+		let arr3 =  Array.of(1, 2, 3, 4, 666);
+		document.write(`${arr3}<br><br><br>`);
+		
+		// 3задание
+
+		let arr4=Array.of("pop()", "push()", "shift()", "sliсe()", "sort()");
+		let arr5=Array.of("pow()", "round()", "floor()");
+        
+        let header=document.getElementById("header");
+		let h1=document.createElement("h2");
+		h1.innerText = 'Лабораторная с объектами';
+		header.appendChild(h1)
+        
+
+		document.write(`Элементы объекта array : ${arr4}<br>`);
+		document.write(`Элементы объекта math : ${arr5}<br><br>`);
+		// добавляем по методу
+		arr4.unshift("unshift()");
+		arr5.push("sqrt()");
+
+		document.write(`Обновленный список методов array : ${arr4}<br>Количество элементов : ${arr4.length}<br>`);
+		document.write(`Обновленный список методов math : ${arr5}<br>Количество элементов : ${arr5.length}<br><br><br>`);
+		// 4задание
+
+		let str = "Стельмах Карина Викторовна";
+		document.write(`мои Фамилия Имя Отчество : ${str}<br>Длина : ${str.length}<br><br>`);
+		let str1=str.toUpperCase();
+		let str2=str.toLowerCase();
+		document.write(`В верхнем и нижнем регистре : ${str1.concat(str2)}<br><br>`);
+		document.write(`Заменим на ФИО : ${str.replace("Стельмах Карина Викторовна","Стельмах К.В")}<br><br><br>`);
+
+		// 5 задание
+		// кто читает код, тот аня, я вас вижу, даже когда вы спите
+
+		function table(){
+              let prt = document.getElementById("table");
+              let table = document.createElement("table");
+              let th=document.createElement("th");
+              th.setAttribute("colspan", "2");
+              th.innerText="Табличка";
+              table.appendChild(th);
+            
+              for(let i =0; i<6; i++){
+              	  let tr = document.createElement("tr");
+              	  switch(i){
+              	  	case 0:  {let td = document.createElement("td");
+                             td.innerText="Год";
+                             tr.appendChild(td);
+                             let x = new Date();
+                             let td1= document.createElement("td");
+                             td1.innerText=x.getFullYear();
+                             tr.appendChild(td1);
+                             break}
+                    case 1:  {let td = document.createElement("td");
+                             td.innerText="Месяц";
+                             tr.appendChild(td);
+                             let x = new Date();
+                             let td1= document.createElement("td");
+                             td1.innerText=x.getMonth()+1;
+                             tr.appendChild(td1);
+                             break}
+                    case 2:  {let td = document.createElement("td");
+                             td.innerText="День";
+                             tr.appendChild(td);
+                             let x = new Date();
+                             let td1= document.createElement("td");
+                             td1.innerText=x.getDate();
+                             tr.appendChild(td1);
+                             break}
+                    case 3:  {let td = document.createElement("td");
+                             td.innerText="Час";
+                             tr.appendChild(td);
+                             let x = new Date();
+                             let td1= document.createElement("td");
+                             td1.innerText=x.getHours();
+                             tr.appendChild(td1);
+                             break}
+                    case 4:  {let td = document.createElement("td");
+                             td.innerText="Минуты";
+                             tr.appendChild(td);
+                             let x = new Date();
+                             let td1= document.createElement("td");
+                             td1.innerText=x.getMinutes();
+                             tr.appendChild(td1);
+                             break}
+                    case 5:  {let td = document.createElement("td");
+                             td.innerText="Секунды";
+                             tr.appendChild(td);
+                             let x = new Date();
+                             let td1= document.createElement("td");
+                             td1.innerText=x.getSeconds();
+                             tr.appendChild(td1);
+                             break}
+                    
+              	  }
+              	  table.appendChild(tr);
+              }
+              prt.appendChild(table);
+		}
+        
+
+	</script>
+	<button onclick="table()">Информативная табличка</button>
+
+</body>
+</html>

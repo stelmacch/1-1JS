@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+     <meta charset="utf-8">
+     <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.5/jquery.min.js">
+        </script>
+        <style>
+           @font-face {
+            font-family: 'Cyrillic Old Face';
+            src: url('21066.ttf');
+           }
+
+           .myButton{
+            background: radial-gradient(white 10%, purple 99%);
+            font-family: 'Cyrillic Old Face';
+            width: 20%;
+            height: 20%;
+            margin: 3%;
+           }
+           img{
+            border: 10px dotted purple;
+            padding: 7px;
+            width: 40%; 
+            height: 40%; 
+            margin: 7%;
+           }
+           #count{
+            background: radial-gradient(white 10%, purple 99%);
+            width: 20%;
+            height: 20%;
+            margin: 3%;
+           }
+           #count:hover{
+            cursor: pointer;
+           }
+        </style>
+     <title>1-5</title>
+</head>
+<body>
+    <h3>1. Введите цифру номера (1-6), который желаете получить : </h3>
+    <input type="text" id="number">
+    <button class="myButton"><p>напечатать</p></button>
+
+    <br>
+    <img src="https://i.pinimg.com/originals/4a/aa/36/4aaa36c57adf8855c430e70c4a253f12.gif">
+
+    <h3>2. Сет элементов (уникальных) : </h3>
+    <button class="myButton" onclick="getSet()"><p>напечатать</p></button>
+
+    <h3>3. Новый объект : </h3>
+    <button class="myButton" onclick="proto2.writeInfo()"><p>напечатать</p></button>
+
+    <h3>4. Получить имя и поздороваться : </h3>
+    <input type="text" id="name">
+    <button class="myButton" id = "task4"><p>напечатать</p></button>
+
+    <h3>5. Кол-во нажатий : </h3>
+    <button id="count" ><p>нажмите</p></button>
+    <script>
+        let myNums = new Map();
+        myNums.set(1, +375295553344);
+        myNums.set(2, +375293334455);
+        myNums.set(3, +375290000000);
+        myNums.set(4, +375291111111);
+        myNums.set(5, +375292222222);
+        myNums.set(6, +375293333333);
+        
+        $("button").click(function(){
+            let num = parseInt($('#number').val());
+            
+            if(myNums.has(num)){
+                alert(`Полученный номер с индексом ${num} : ${myNums.get(num)}`);
+            }
+        })
+
+
+        //2
+
+        let mySet = new Set();
+        mySet.add(1).add(3).add(5);
+        function getSet(){
+        alert(`Размер сета : ${mySet.size}
+        Содержится ли элемент 5 в сете ? - ${mySet.has(5)}
+        Тип данных : ${typeof(mySet.has(5))}`);
+        }
+
+
+        //3
+        
+        var proto = {
+            secondName : 'Жиляк',
+            name : 'Надежда',
+            thirdName : 'Александровна',
+            writeInfo : function(){ 
+                alert(`Фамилия объекта - ${this.secondName}, имя - ${this.name}, отчество - ${this.thirdName}`); 
+            }
+        }
+
+        var proto2 = Object.create(proto);
+        proto2.secondName = 'Шиман';
+
+
+        //4
+        
+        $("#task4").click(function() { 
+        var nameOf = $('#name').val();
+        writeHello(nameOf || undefined);
+});
+
+        function writeHello(nameOf = 'Аноним'){
+            alert(`Привет, ${nameOf}`);
+        }
+
+        
+        //5
+        
+        $(document).ready(function() {
+            let counter = 0; 
+            $('#count').click(function() { 
+                counter++; 
+                $('#count').text(counter); 
+            });  
+        });
+    </script>
+</body>
+</html>

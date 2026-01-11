@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>4laba</title>
+	<style type="text/css">
+		h1{
+			font-family: cursive;
+			text-align: center;
+		}
+		button{
+               size: 50px;
+		}
+	</style>
+</head>
+<body>
+    <h1>Лабораторка 4</h1>
+    <button onclick="Karina.myName()">ФИ студента 1</button><br>
+    <button onclick="Yan.myName()">ФИ студента 2</button><br>
+    <button onclick="Anya.myName()">ФИ студента 3</button><br><br>
+    <script>
+    	function Gruppa(students){
+              this.students=students;
+
+        sub_stud = function (minus){
+        	this.students-=minus;
+    	}
+        
+        Gruppa.prototype.add_stud=function(plus){
+        	this.students+=plus;
+        }
+
+    	let gr1=new Gruppa(34);
+    	let gr2 = new Gruppa(33);
+    	let gr3= new Gruppa(45);
+
+    	gr1.sub_stud(5);
+    	console.log(gr1);
+    	gr1.add_stud(15);
+    	console.log(gr1);
+    	gr1.sub_stud(30);
+    	console.log(gr1);
+
+    	//2задание 
+    	function Student(name, second_name, age, physic, math, it){
+    		this.name=name;
+    		this.second_name=second_name;
+    		this.age=age;
+    		this.physic=physic;
+    		this.math=math;
+    		this.it=it;
+    	}
+    	Student.prototype.myName=function(){
+    		alert(`${this.name} ${this.second_name}`);
+    	}
+    	Student.prototype.grade=function(){
+    		let res = (this.physic+this.math+this.it)/3;
+    		document.write(`Средний балл : ${res.toFixed(1)}</br>`);
+    	}
+    	Student.prototype.high=function(high){
+               this.high=high;
+
+               if(high<190){
+               	    if(high<170){
+               	         document.write(`${this.name}, ты тумба, рост ${this.high} см </br>`);
+                    }
+                    else{
+                    	document.write(`${this.name}, ну шкаф, рост ${this.high} см </br>`);
+                    }
+               }
+               else{
+               	document.write(`${this.name}, ну вышка, вышка, рост ${this.high} см </br>`)
+               }
+    	}
+
+
+
+    	let Karina = new Student('Карина', 'Стельмах', 17, 83, 82, 100);
+    	Karina.grade();
+
+    	let Yan = new Student('Янчик', 'Попыльченко', 18, 85, 84, 66);
+    	let Anya = new Student('Анна', 'Вторая', 17, 78, 88, 99);
+
+    	Yan.high(19);
+
+    	//3задание
+    	let arr=Array.of("pop()", "push()", "shift()", "sliсe()", "sort()");
+        document.write(`Массив до удаления 2 элементе : ${arr} <br>`);
+    	delete arr[1];
+        document.write(`После : ${arr} <br>`);
+        document.write(`Проверка, есть ли элемент в массиве : ${arr[1] in arr}</br>`);
+        document.write(`Проверка, есть ли у элемента объекта Gruppa метод add_stud: ${'add_stud' in gr1}</br>`);
+        document.write(`Проверка, есть ли у объекта Student метод add_stud: ${'sub_stud' in Student}</br>`);
+
+        document.write('</br></br>')
+
+        document.write(`Проверка на массив: ${arr instanceof Array}</br>`);
+        document.write(`Проверка на строку: ${arr instanceof String}</br>`);
+        document.write(`Проверка на объект: ${arr instanceof Object}</br></br>`);
+        
+        function simple(){
+        	return 5;
+        }
+        let num = Math.floor(Math.random()*10);
+
+
+        document.write(`Тип функции : ${typeof simple}</br>`);
+        document.write(`Тип Student : ${typeof Student}</br>`);
+        document.write(`Тип массива : ${typeof arr}</br>`);
+        document.write(`Тип метода объекта Gruppa : ${typeof gr1.sub_stud}</br>`);
+        document.write(`Тип метода объекта Student : ${typeof Student.prototype.grade}</br>`);
+        document.write(`Тип случайного числа : ${typeof num}</br></br>`);
+
+    </script>
+</body>
+</html>

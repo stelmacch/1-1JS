@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        .menu-item{
+            border: 2px soild #66CDAA; 
+            display: inline-block; 
+            position: relative; 
+            cursor: pointer;
+            margin: 10px 20px; 
+            font-weight: bold;
+            background: rgb(9, 150, 136);
+            width: 120px;
+            text-align: center;
+        }
+        .menu-item .submenu{
+            height: 40px; 
+            width: 120px; 
+            background: linear-gradient(rgb(79, 227, 136) 20%, transparent 100%); 
+            position: absolute; 
+            cursor: pointer; 
+        }
+        #nav{
+            text-align: center;
+            background: radial-gradient(white 20%, rgb(76, 179, 172)100%);
+            height: 250px;
+            margin: 8px;
+        }
+        .parent{
+            border: 5px dashed rgba(0, 0, 0, 0.508);
+        }
+        .menu-item:active{
+            color: rgb(255, 182, 55);
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center; text-decoration: underline">Моя менюшка</h1>
+    <div class="parent">
+    <div id="nav">
+        <div class="menu-item">Меню 1
+            <div class="submenu">Подменю</div>
+        </div>
+        <div class="menu-item">Меню 2
+            <div class="submenu">Подменю</div>
+        </div>
+        <div class="menu-item">Меню 3
+            <div class="submenu">Подменю</div>
+        </div>
+    </div>
+</div>
+    <script>
+        $(document).ready(function(){
+        function closeMenu(){
+            $('.submenu').hide();
+        }
+
+        closeMenu();
+
+        $('.menu-item').on('click', function(event){
+            event.stopPropagation();
+            closeMenu();
+            $(this).find('.submenu').show();
+        })
+
+        $(document).on('click', function(){
+            closeMenu();
+        })
+      })
+      </script>
+</body>
+</html>

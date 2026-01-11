@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+     <meta charset="utf-8">
+     <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.5/jquery.min.js">
+        </script>
+        <style>
+           @font-face {
+            font-family: 'Cyrillic Old Face';
+            src: url('21066.ttf');
+           }
+        </style>
+     <title>1-4</title>
+</head>
+<body>
+    <h3>Введите номер для проверки : </h3>
+    <input type="text" id="checkNum">
+    <button id="check">клик</button>
+    <div id="Nums"></div>
+
+    <h3>Введите символ для проверки : </h3>
+    <input type="text" id="checkChar">
+    <button id="check2">клик</button>
+    <div id="Symbols"></div>
+    <div id="result"></div>
+
+    <h3>Инфиксные штуки всякие: </h3>
+    <div id="inf"></div>
+    
+    <script>
+        let arr = new Array();
+        
+        let min = 0, max = 10;
+        function getRandomInt(min, max) {
+	    return Math.floor(Math.random() * (max - min + 1)) + min;
+     }
+
+     for(let i = 0; i<5; i++){
+        arr.push(getRandomInt(min, max));
+        if(i==0){
+            $('#Nums').append(`<br> ${arr[i]}, `);
+        }
+        else{
+            $('#Nums').append(` ${arr[i]}, `);
+        }
+     }
+
+     $('#check').click(function(){
+        let num = parseInt($('#checkNum').val());
+        if(arr.includes(num)){
+        alert(`Элемент ${num} содержится в массиве!`);
+     }
+     else{
+        alert(`Элемент ${num} не содержится в массиве!`);
+     }
+     })
+
+     
+     //2
+
+     
+     let arr2 = new Array();
+
+     for(let i = 0; i<5; i++){
+        arr2.push(getRandomInt(min, max));
+        if(i==0){
+            $('#Nums').append(`<br><br> ${arr2[i]}, `);
+        }
+        else{
+            $('#Nums').append(` ${arr2[i]}, `);
+        }
+     }
+     arr2[5] = NaN;
+     $('#Nums').append(` ${arr2[5]}. `);
+
+     if(arr2.indexOf(NaN)!==-1){
+        $('#Nums').append(`<br> NaN в массиве.`);
+     }
+     else{
+        $('#Nums').append(`<br>Ну нет NaN в массиве((`)
+     }
+
+     $('#Nums').append(`<br><br>Второй метод: <br><br>`);
+
+     if(arr2.includes(NaN)!==-1){
+        $('#Nums').append(`NaN в массиве.<br><br>`);
+     }
+     else{
+        $('#Nums').append(`Ну нет NaN в массиве((<br><br>`)
+     }
+
+     //3
+     
+     function createRandomString(sumString){
+     const symbolArr = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
+     var randomString = "";
+     for (let i=0; i<sumString; i++){
+	 var index = Math.floor(Math.random()*symbolArr.length);
+	 randomString +=symbolArr[index];
+    }
+    return randomString;
+    }
+
+     $('#check2').click(function(){
+        let stroke = createRandomString(7);
+        $('#result').append(`${stroke}`);
+
+        let toCheck = $('#checkChar').val();
+        if (stroke.includes(toCheck)) { 
+        $('#result').append(`<br>Содержит ${toCheck}!!<br>`); 
+    } else { 
+        $('#result').append(`<br>Не содержит ${toCheck}!!<br>`); 
+    } 
+     })
+
+     //4
+     
+     let var1 = Math.round(1234**2*23/5+234);
+     let var2 = Math.round(28*(765**2)/5*43**2);
+     let var3 = Math.round(3734**6 - (434**6 + 1024**4)/5);
+     let var4 = Math.round(6543**35 - 965732);
+     let var5 = Math.round((1000**10 + 100000**10)/10000);
+
+     $('#inf').append(`<br>Пример 1. 1234^2*23/5+234 = ${var1} <br>
+Пример 2. 28*765^2/5*43^2 = ${var2} <br>
+Пример 3. 3734^6-(434^6+1024^4)/5 = ${var3} <br>
+Пример 4. 6543^35-965732 = ${var4} <br>
+Пример 5. (1000^10+100000^10)/10000 = ${var5} <br>`);
+    </script>
+</body>
+</html>
